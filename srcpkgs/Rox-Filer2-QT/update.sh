@@ -3,7 +3,7 @@
 set -euo pipefail
 IFS=$'\n\t'
 
-# Используем репозиторий Qt-версии
+# We use the Qt version repository
 REPO="josejp2424/Rox-Filer2-QT"
 TPL="srcpkgs/Rox-Filer2-QT/template" # Путь к вашему файлу
 
@@ -12,14 +12,14 @@ echo "### Checking for Rox-Filer2-QT updates..."
 command -v gh >/dev/null 2>&1 || { echo "Error: 'gh' is not installed."; exit 1; }
 command -v curl >/dev/null 2>&1 || { echo "Error: 'curl' is not installed."; exit 1; }
 
-# Получаем последний тег. У Qt-проекта свои теги (например, v1.0.7-QT)
+# Getting the last tag. The Qt project has its own tags (e.g., v1.0.7-QT)
 if ! LATEST_TAG=$(gh api repos/"$REPO"/releases/latest --jq .tag_name); then
     echo "Error: Failed to fetch latest tag from GitHub API."
     exit 1
 fi
 
-# Нормализация версии: убираем 'v' и суффикс '-QT', заменяем дефисы на точки
-# Из тега v1.0.7-QT получится версия 1.0.7
+# Normalization of the version: remove 'v' and suffix '-QT', replace hyphens with points
+# From the tag v1.0.7-QT you get version 1.0.7
 LATEST_VERSION=${LATEST_TAG#v}
 VERSION="${LATEST_VERSION%-QT}"
 VERSION="${VERSION//-/.}"
@@ -40,26 +40,22 @@ fi
 
 echo "Update found: $CURRENT_VERSION -> $VERSION"
 
-# URL должен точно соответствовать distfiles в шаблоне
+# URL should exactly match distfiles in the template
 URL="https://github.com/$REPO/archive/refs/tags/${LATEST_TAG}.tar.gz"
 
 echo "Calculating checksum..."
-if ! ARCHIVE_CONTENT=$(curl -L --fail-with-body -s "$URL"); then
-    echo "Error: Failed to download archive from $URL"
-    exit 1
-fi
-CHK=$(echo "$ARCHIVE_CONTENT" | sha256sum | awk '{print $1}')
+CHK=$(curl -L -s "$URL" | sha256sum | awk '{print $1}')
 
-if [[ -z "$CHK" ]]; then
-    echo "Error: Failed to calculate checksum."
+if [ -z "$CHK" ]; then
+    echo "Error: Failed to fetch or hash archive."
     exit 1
 fi
 
 echo "Checksum: $CHK"
 
-# Обновляем шаблон
-sed -i "s/^version=.*/version=\"$VERSION\"/" "$TPL"
-sed -i "s/^checksum=.*/checksum=\"$CHK\"/" "$TPL"
+# Update the template
+sed -i "s/^version=.*/version=$VERSION/" "$TPL"
+sed -i "s/^checksum=.*/checksum=$CHK/" "$TPL"
 
 printf 'NEW_VERSION=%s\nOLD_VERSION=%s\n' "$VERSION" "$CURRENT_VERSION" >> "$GITHUB_ENV"
 
