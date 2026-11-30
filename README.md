@@ -79,6 +79,7 @@ sudo xbps-install -S
 | _SmartGit_                            | https://www.smartgit.dev/                         | ✔️ |
 | _Waterfox-browser_                    | https://www.waterfox.net/                         | ✔️ |
 | _Yandex-browser ( stable )_           | https://repo.yandex.ru/                           | ✔️ |
+|  YRadio-Qt ( Radio player ) 	        | https://github.com/sofijacom/YRadio-Qt 	          | 🔐 |
 | _Zen-browser ( stable )_              | https://www.zen-browser.app/                      | ✔️ |
 | _Zoneminder ( stable )_               | https://zoneminder.com/                           | ✔️ |
 
