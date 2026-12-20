@@ -56,6 +56,10 @@ sudo xbps-install -S
 | _Hardinfo2_                           | https://github.com/hardinfo2/hardinfo2            | ✔️ |
 | _Helium-browser_                      | https://helium.computer/                          | ✔️ |
 | _LibreWolf ( Web browser )_           | https://librewolf.net/                            | ✔️ |
+| _luvarek-artwork_                     | https://github.com/josejp2424/luvarek-desktop     | ✔️ |
+| _luvarek-desktop (desktop)_           | https://github.com/josejp2424/luvarek-desktop     | ✔️ |
+| _luvarek-essora-theme_                | https://github.com/josejp2424/luvarek-desktop     | ✔️ |
+| _luvarek-theme-creator_               |https://github.com/josejp2424/Luvarek-Theme-Creator| ✔️ |
 | _ly_                                  | https://codeberg.org/fairyglade/ly                | ✔️ |
 | _Microsoft-edge ( Web browser )_      | https://github.com/NDViet/microsoft-edge-stable   | ✔️ |
 | _Mullvad-browser_                     | https://github.com/mullvad/mullvad-browser        | ✔️ |
