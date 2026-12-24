@@ -11,7 +11,7 @@ on:
     branches: [main]
     paths: ["srcpkgs/**"]
 
-# Не отменяем идущий запуск: отмена во время публикации ломает репозиторий
+# Do not cancel the running launch: cancellation during publication breaks the repository
 concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}
   cancel-in-progress: false
@@ -85,8 +85,8 @@ jobs:
             exit 0
           fi
           assets=$(gh release view "$TAG" --json assets --jq '.assets[].name')
-          # Ошибка скачивания должна останавливать сборку, иначе потеряем пакеты.
-          # Шаблон *.xbps захватывает и noarch-пакеты.
+          # The download error must stop the assembly, otherwise we will lose the packages.
+          # The *.xbps template captures noarch packs.
           if grep -q '\.xbps$' <<<"$assets"; then
             gh release download "$TAG" --pattern '*.xbps' --dir hostdir/binpkgs
           fi
@@ -125,7 +125,7 @@ jobs:
           trap cleanup EXIT
           for fs in proc dev sys; do mount --bind "/$fs" "$root/$fs"; done
           chroot "$root" xbps-install -Sy gawk
-          # Отмонтировать до chown, иначе он полезет в /proc, /dev и /sys
+          # Set to chown /proc, /dev и /sys
           cleanup
           chown -R builder:builder "$root"
 
@@ -135,7 +135,7 @@ jobs:
         env:
           MANUAL: ${{ inputs.packages }}
         run: |
-          # Тег $TAG указывает на последний полностью успешный коммит
+          # The $TAG tag indicates the latest fully successful commit
           if git fetch --no-tags mine "refs/tags/$TAG" 2>/dev/null; then
             base=$(git rev-parse 'FETCH_HEAD^{commit}')
             changed=$(git diff --no-renames --name-only --diff-filter=AM "$base" "$GITHUB_SHA" -- srcpkgs)
@@ -150,7 +150,7 @@ jobs:
             names=$(cut -d/ -f2 <<<"$changed")
           fi
 
-          # Подпакеты (симлинки) сводим к основному шаблону, удалённые пропускаем
+          # Subpacks (symlinks) are reduced to the main template, deleted pass
           list=()
           for name in $names; do
             if [ -f "srcpkgs/$name/template" ]; then
@@ -167,7 +167,7 @@ jobs:
               | xargs sudo -Eu builder ./xbps-src sort-dependencies > /tmp/templates
           fi
 
-          # Пропускаем то, что уже опубликовано с той же version_revision
+          # Miss what has already been posted with the same version_revision
           if [ -z "$MANUAL" ]; then
             : > /tmp/todo
             for pkg in $(cat /tmp/templates); do
@@ -202,7 +202,7 @@ jobs:
             fi
             echo "::endgroup::"
           done
-          # nonfree и т.п. складываются в подкаталоги — переносим в общий репозиторий
+          # nonfree, etc. are folded into subdirectories - we transfer to the general repository
           find hostdir/binpkgs -mindepth 2 -name '*.xbps' -exec mv -f -t hostdir/binpkgs {} +
 
       - name: 🔏 Index & sign
@@ -224,7 +224,7 @@ jobs:
             exit 0
           fi
 
-          # Ключ держим вне каталога, который уходит в артефакт
+          # The key is kept out of the catalog, which goes into the artifact
           key=$(mktemp)
           trap 'rm -f "$key"' EXIT
           printf '%s\n' "$PRIV_KEY" > "$key"
@@ -264,11 +264,11 @@ jobs:
 
           shopt -s nullglob
           files=(*.xbps *.sig2 SHA256SUMS)
-          # Сначала пакеты, индекс последним; релиз не пересоздаётся
+          # First packages, index last; release not re-created
           gh release upload "$TAG" "${files[@]}" --clobber
           gh release upload "$TAG" "$ARCH-repodata" --clobber
 
-          # Удаляем из релиза то, чего больше нет в репозитории
+          # We remove from the release what is no longer in the repository
           assets=$(gh release view "$TAG" --json assets --jq '.assets[].name')
           while IFS= read -r asset; do
             if [ -n "$asset" ] && [ ! -f "$asset" ]; then
