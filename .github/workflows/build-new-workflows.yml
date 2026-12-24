@@ -81,7 +81,7 @@ jobs:
           mkdir -p hostdir/binpkgs
           releases=$(gh release list --limit 100 --json tagName --jq '.[].tagName')
           if ! grep -qxF "$TAG" <<<"$releases"; then
-            echo "Релиза $TAG ещё нет — начинаем с пустого репозитория."
+            echo "There is no release of $TAG yet – we start with an empty repository."
             exit 0
           fi
           assets=$(gh release view "$TAG" --json assets --jq '.assets[].name')
