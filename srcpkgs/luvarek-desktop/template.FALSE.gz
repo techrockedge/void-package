@@ -1,0 +1,203 @@
+# Template file for 'luvarek-theme-collection'
+pkgname=luvarek-theme-collection
+version=1.2.0
+revision=2
+# Data only: upstream's own "stage" command lays out every package, nothing
+# is compiled. Needs Python 3.9+ (standard library only).
+hostmakedepends="python3"
+depends="luvarek-obsidian-icons>=${version}_${revision}
+ luvarek-obsidian-theme>=${version}_${revision}
+ luvarek-essora-mint-relaxed-theme>=${version}_${revision}
+ luvarek-nordik-black-theme>=${version}_${revision}
+ luvarek-nordik-light-theme>=${version}_${revision}
+ luvarek-pink-theme>=${version}_${revision}
+ luvarek-carbon-theme>=${version}_${revision}
+ luvarek-yellow-theme>=${version}_${revision}
+ luvarek-orange-theme>=${version}_${revision}
+ luvarek-atelier-theme>=${version}_${revision}
+ luvarek-oled-jade-theme>=${version}_${revision}
+ luvarek-prism-theme>=${version}_${revision}
+ luvarek-coast-theme>=${version}_${revision}
+ luvarek-spectrum-theme>=${version}_${revision}
+ luvarek-ember-theme>=${version}_${revision}
+ luvarek-graphite-blue-theme>=${version}_${revision}
+ luvarek-alpine-theme>=${version}_${revision}
+ luvarek-artwork"
+short_desc="Additional global themes for the LUVAREK desktop (collection)"
+maintainer="Sofiya <sofija.p2018@gmail.com>"
+license="GPL-3.0-or-later, GPL-3.0-only, LGPL-2.1-or-later"
+homepage="https://github.com/josejp2424/luvarek-themes"
+distfiles="${homepage}/archive/refs/tags/v${version}.tar.gz"
+checksum=0d78e83f181d4919bf35a1d61cb974b0af5b55b04bcd6cd0d0fccb0cd29b0010
+# The repository is called luvarek-themes: "luvarek-themes" is a package name
+# reserved by LUVAREK Desktop, so the packages use luvarek-theme-collection.
+wrksrc="luvarek-themes-${version}"
+
+# One package of the upstream collection per subpackage.
+subpackages="luvarek-obsidian-icons luvarek-obsidian-theme
+ luvarek-essora-mint-relaxed-theme luvarek-nordik-black-theme
+ luvarek-nordik-light-theme luvarek-pink-theme luvarek-carbon-theme
+ luvarek-yellow-theme luvarek-orange-theme luvarek-atelier-theme
+ luvarek-oled-jade-theme luvarek-prism-theme luvarek-coast-theme
+ luvarek-spectrum-theme luvarek-ember-theme luvarek-graphite-blue-theme
+ luvarek-alpine-theme"
+
+do_install() {
+	local pkg stage=${wrksrc}/.stage
+
+	# Stage each upstream package into its own directory (upstream refuses a
+	# non-empty destination, so they cannot share one).
+	for pkg in $(python3 -c 'import json; print(*json.load(open("packages.json")))'); do
+		python3 tools/collection.py stage ${stage}/${pkg} --package ${pkg}
+	done
+
+	# Same modes as upstream's DEB build: files 0644, directories 0755.
+	find ${stage} -type f -exec chmod 644 {} +
+	find ${stage} -type d -exec chmod 755 {} +
+
+	# The main package itself: documentation and the Essora Luvarek 01 profile.
+	cp -a ${stage}/luvarek-theme-collection/usr ${DESTDIR}/
+}
+
+# Copies the staged tree of one upstream package into the current subpackage.
+_install_staged() {
+	cp -a ${wrksrc}/.stage/$1/usr ${PKGDESTDIR}/
+}
+
+luvarek-obsidian-icons_package() {
+	short_desc="Obsidian icon family namespaced for Luvarek"
+	depends="hicolor-icon-theme"
+	pkg_install() {
+		_install_staged luvarek-obsidian-icons
+	}
+}
+
+luvarek-obsidian-theme_package() {
+	short_desc="Luvarek Obsidian global and GTK3 theme"
+	depends="luvarek-obsidian-icons>=${version}_${revision} luvarek-artwork"
+	pkg_install() {
+		_install_staged luvarek-obsidian-theme
+	}
+}
+
+luvarek-essora-mint-relaxed-theme_package() {
+	short_desc="Luvarek Essora Mint Relaxed global and GTK3 theme with icons"
+	depends="hicolor-icon-theme luvarek-artwork"
+	pkg_install() {
+		_install_staged luvarek-essora-mint-relaxed-theme
+	}
+}
+
+luvarek-nordik-black-theme_package() {
+	short_desc="Luvarek Nordik Black global and GTK3 theme"
+	depends="luvarek-obsidian-icons>=${version}_${revision} luvarek-artwork"
+	pkg_install() {
+		_install_staged luvarek-nordik-black-theme
+	}
+}
+
+luvarek-nordik-light-theme_package() {
+	short_desc="Luvarek Nordik Light global and GTK3 theme"
+	depends="luvarek-obsidian-icons>=${version}_${revision} luvarek-artwork"
+	pkg_install() {
+		_install_staged luvarek-nordik-light-theme
+	}
+}
+
+# Every theme of the collection uses the Luvarek-Essence-* cursors that are
+# shipped by luvarek-artwork, so they all depend on it.
+luvarek-pink-theme_package() {
+	short_desc="Luvarek Pink global theme and artwork"
+	depends="hicolor-icon-theme adwaita-icon-theme luvarek-artwork"
+	pkg_install() {
+		_install_staged luvarek-pink-theme
+	}
+}
+
+luvarek-carbon-theme_package() {
+	short_desc="Luvarek Carbon global theme and artwork"
+	depends="hicolor-icon-theme adwaita-icon-theme luvarek-artwork"
+	pkg_install() {
+		_install_staged luvarek-carbon-theme
+	}
+}
+
+luvarek-yellow-theme_package() {
+	short_desc="Luvarek Yellow global theme and artwork"
+	depends="hicolor-icon-theme adwaita-icon-theme luvarek-artwork"
+	pkg_install() {
+		_install_staged luvarek-yellow-theme
+	}
+}
+
+luvarek-orange-theme_package() {
+	short_desc="Luvarek Orange global theme and artwork"
+	depends="hicolor-icon-theme adwaita-icon-theme luvarek-artwork"
+	pkg_install() {
+		_install_staged luvarek-orange-theme
+	}
+}
+
+luvarek-atelier-theme_package() {
+	short_desc="Luvarek Atelier global theme and artwork"
+	depends="hicolor-icon-theme adwaita-icon-theme luvarek-artwork"
+	pkg_install() {
+		_install_staged luvarek-atelier-theme
+	}
+}
+
+luvarek-oled-jade-theme_package() {
+	short_desc="Luvarek OLED Jade global theme and artwork"
+	depends="hicolor-icon-theme adwaita-icon-theme luvarek-artwork"
+	pkg_install() {
+		_install_staged luvarek-oled-jade-theme
+	}
+}
+
+luvarek-prism-theme_package() {
+	short_desc="Luvarek Prism global theme and artwork"
+	depends="hicolor-icon-theme adwaita-icon-theme luvarek-artwork"
+	pkg_install() {
+		_install_staged luvarek-prism-theme
+	}
+}
+
+luvarek-coast-theme_package() {
+	short_desc="Luvarek Coast global theme and artwork"
+	depends="hicolor-icon-theme adwaita-icon-theme luvarek-artwork"
+	pkg_install() {
+		_install_staged luvarek-coast-theme
+	}
+}
+
+luvarek-spectrum-theme_package() {
+	short_desc="Luvarek Spectrum global theme and artwork"
+	depends="hicolor-icon-theme adwaita-icon-theme luvarek-artwork"
+	pkg_install() {
+		_install_staged luvarek-spectrum-theme
+	}
+}
+
+luvarek-ember-theme_package() {
+	short_desc="Luvarek Ember global theme and artwork"
+	depends="hicolor-icon-theme adwaita-icon-theme luvarek-artwork"
+	pkg_install() {
+		_install_staged luvarek-ember-theme
+	}
+}
+
+luvarek-graphite-blue-theme_package() {
+	short_desc="Luvarek Graphite Blue global theme and artwork"
+	depends="hicolor-icon-theme adwaita-icon-theme luvarek-artwork"
+	pkg_install() {
+		_install_staged luvarek-graphite-blue-theme
+	}
+}
+
+luvarek-alpine-theme_package() {
+	short_desc="Luvarek Alpine global theme and artwork"
+	depends="hicolor-icon-theme adwaita-icon-theme luvarek-artwork"
+	pkg_install() {
+		_install_staged luvarek-alpine-theme
+	}
+}
