@@ -232,7 +232,7 @@ jobs:
           xbps-rindex -a "${pkgs[@]}"
           xbps-rindex -r "$PWD"   # удалить старые версии
           xbps-rindex -c "$PWD"
-          xbps-rindex -s --signedby "sofiya <sofija.p2018@gmail.com>" --privkey "$key" "$PWD"
+          xbps-rindex -s --signedby "rockedge <tech@rockedge.org>" --privkey "$key" "$PWD"
           xbps-rindex -S --privkey "$key" *.xbps
 
           if [ -f "$ARCH-stagedata" ]; then
