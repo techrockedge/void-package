@@ -11,7 +11,7 @@
 ![Platform](img/badges/platform.svg)
 ![x86_64-glibc](img/badges/arch.svg)
 
-[![Build](https://github.com/techrockedge/void-package/actions/workflows/build-workflows.yml/badge.svg)](https://github.com/techrockedge/void-package/actions/workflows/build-workflows.yml)
+[![Build](https://github.com/techrockedge/void-package/actions/workflows/build-new-workflows.yml/badge.svg)](https://github.com/techrockedge/void-package/actions/workflows/build-new-workflows.yml)
 [![Update templates](https://github.com/techrockedge/void-package/actions/workflows/update-templates.yml/badge.svg)](https://github.com/techrockedge/void-package/actions/workflows/update-templates.yml)
 
 [![License](img/badges/license.svg)](LICENSE)
