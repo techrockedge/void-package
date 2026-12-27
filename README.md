@@ -8,19 +8,18 @@
 
 ##### 【 `Unofficial package repository` 】
 
-[![Platform](https://img.shields.io/badge/platform-Void%20Linux-478061?logo=linux&colorA=363a4f)](#)
-[![x85_64-glibc](https://img.shields.io/badge/x86__64-glibc-478061?style=badge&colorA=363a4f)](#)
+![Platform](img/badges/platform.svg)
+![x86_64-glibc](img/badges/arch.svg)
 
-[![Build](https://img.shields.io/github/actions/workflow/status/techrockedge/void-package/build-workflows.yml?style=badge&label=BUILD&logo=githubactions&logoColor=white&colorA=363a4f)](https://github.com/techrockedge/void-package/actions)
-[![Build](https://img.shields.io/github/actions/workflow/status/techrockedge/void-package/update-templates.yml?style=badge&label=UPDATE-TEMPLATE&logo=githubactions&logoColor=white&colorA=363a4f)](https://github.com/techrockedge/void-package/actions)
-[![Updates](https://img.shields.io/github/actions/workflow/status/techrockedge/void-package/update-templates.yml?style=badge&label=AUTO-UPDATE&logo=github&logoColor=white&colorA=363a4f)](https://github.com/techrockedge/void-package/actions)
+[![Build](https://github.com/techrockedge/void-package/actions/workflows/build-workflows.yml/badge.svg)](https://github.com/techrockedge/void-package/actions/workflows/build-workflows.yml)
+[![Update templates](https://github.com/techrockedge/void-package/actions/workflows/update-templates.yml/badge.svg)](https://github.com/techrockedge/void-package/actions/workflows/update-templates.yml)
 
-[![GitHub](https://img.shields.io/github/license/techrockedge/void-package?style=badge&label=License&colorA=363a4f&colorB=purple&logo=gitbook)](https://github.com/techrockedge/void-package/blob/main/LICENSE)
-[![GitHub contributors](https://img.shields.io/github/contributors/techrockedge/void-package?style=badge&colorA=363a4f&colorB=purple&logo=github&label=Contributors)](https://github.com/techrockedge/void-package/graphs/contributors?from=)
-[![GitHub release (with filter)](https://img.shields.io/github/v/release/techrockedge/void-package?style=badge&logo=github&label=Release&colorA=363a4f&colorB=purple)](https://github.com/techrockedge/void-package/releases/)
-[![GitHub issues](https://img.shields.io/github/issues-raw/techrockedge/void-package?style=badge&label=Open%20Issues&logo=github&colorA=363a4f&colorB=purple)](https://github.com/techrockedge/void-package/issues)
-[![GitHub closed issues](https://img.shields.io/github/issues-closed-raw/techrockedge/void-package?style=badge&label=Closed%20Issues&logo=github&colorA=363a4f&colorB=purple)](https://github.com/techrockedge/void-package/issues)
-[![GitHub last commit (branch)](https://img.shields.io/github/last-commit/techrockedge/void-package/main?style=badge&label=Last%20Commit&logo=github&colorA=363a4f&colorB=purple)](https://github.com/techrockedge/void-package/commits/main/)
+[![License](img/badges/license.svg)](LICENSE)
+[![Contributors](img/badges/contrib.svg)](https://github.com/techrockedge/void-package/graphs/contributors)
+[![Release](img/badges/release.svg)](https://github.com/techrockedge/void-package/releases/)
+[![Open issues](img/badges/open.svg)](https://github.com/techrockedge/void-package/issues)
+[![Closed issues](img/badges/closed.svg)](https://github.com/techrockedge/void-package/issues?q=is%3Aissue+is%3Aclosed)
+[![Last commit](img/badges/commit.svg)](https://github.com/techrockedge/void-package/commits/main/)
 
 </div>
 <br>
