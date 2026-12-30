@@ -61,7 +61,7 @@ sudo xbps-install -S
 | _luvarek-essora-theme_                | https://github.com/josejp2424/luvarek-desktop     | ✔️ |
 | _luvarek-theme-creator_               |https://github.com/josejp2424/Luvarek-Theme-Creator| ✔️ |
 | _ly_                                  | https://codeberg.org/fairyglade/ly                | ✔️ |
-| _Microsoft-edge ( Web browser )_      | https://github.com/NDViet/microsoft-edge-stable   | ✔️ |
+| _Microsoft-edge (browser)_            | https://github.com/NDViet/microsoft-edge-stable   | ✔️ |
 | _Mullvad-browser_                     | https://github.com/mullvad/mullvad-browser        | ✔️ |
 | _Mullvad VPN_                         | https://github.com/mullvad/mullvadvpn-app         | ✔️ |
 | _nixie-clock_                         | https://github.com/sofijacom/nixie-clock          | ✔️ |
