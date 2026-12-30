@@ -48,7 +48,8 @@ sudo xbps-install -S
 | _Brave-origin ( stable )_             | https://www.brave.com/                            | ✔️ |
 | _Brave-origin ( beta )_               | https://www.brave.com/                            | ✔️ |
 | _Calamares ( Graphical installer )_   | https://calamares.io                              | ✔️ |
-| _Conky-manager2_                      | https://github.com/zcot/conky-manager2            | 🔐 | 
+| _Conky-manager2_                      | https://github.com/zcot/conky-manager2            | 🔐 |
+| _doublecmd ( File Manager)_           | https://doublecmd.sourceforge.io                  | 🔐 |  
 | _GitHub-desktop_                      | https://github.com/shiftkey/desktop               | ✔️ |
 | _Google-chrome ( stable )_            | https://www.google.com/chrome/                    | ✔️ |
 | _Gtk3dialog ( GTK+ 3, VTE )_          | https://github.com/puppylinux-woof-CE/gtkdialog   | ✔️ |
@@ -82,7 +83,7 @@ sudo xbps-install -S
 | _SmartGit_                            | https://www.smartgit.dev/                         | ✔️ |
 | _Waterfox-browser_                    | https://www.waterfox.net/                         | ✔️ |
 | _Yandex-browser ( stable )_           | https://repo.yandex.ru/                           | ✔️ |
-| _YRadio-Qt ( Radio player )_ 	        | https://github.com/sofijacom/YRadio-Qt 	          | 🔐 |
+| _YRadio-Qt ( Radio player )_ 	        | https://github.com/sofijacom/YRadio-Qt 	        | 🔐 |
 | _Zen-browser ( stable )_              | https://www.zen-browser.app/                      | ✔️ |
 | _Zoneminder ( stable )_               | https://zoneminder.com/                           | ✔️ |
 
