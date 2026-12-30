@@ -1,0 +1,140 @@
+# Template file for 'doublecmd'
+# Adapted from Khame's 1.2.11 template: https://github.com/Khame/void-packages
+pkgname=doublecmd
+version=1.2.13
+revision=1
+archs="x86_64"
+# Double Commander is built with lazbuild (FPC/Lazarus), not make.
+# Upstream INSTALL.txt asks for FPC >= 3.2.2 and Lazarus >= 3.0, while Void
+# currently ships fpc 3.2.0 and lazarus 2.2.0. The source carries version
+# guards for older toolchains, so the build is attempted as-is.
+hostmakedepends="fpc lazarus"
+makedepends="qt5pas-devel qt5-tools-devel qt5-svg-devel openssl-devel"
+# qt5-wayland: Void templates have no optdepends, and without this plugin a
+# Wayland session without XWayland cannot start the program at all.
+depends="qt5pas qt5-wayland hicolor-icon-theme 7zip"
+short_desc="Twin-panel (commander-style) file manager"
+maintainer="Your Name <you@example.org>"
+# GPL-2.0-or-later is the program itself. The binaries also contain bundled
+# components: LGPL (KASToolBar, chsdet, plugins), MPL-1.1 (SynUni, zip
+# plugin, JCL), MPL-2.0 (GifView), BSL-1.0 (Image32), X11 and Zlib (kascrypt),
+# CC0-1.0 (KAScrypt), with Argon2 and BLAKE3 also available under Apache-2.0,
+# Public Domain (VirtualTerminal), freeware TDiff and UReSample custom terms,
+# BSD-3-Clause (Synapse), BSD-2-Clause, bzip2-1.0.6, MIT (inflate64 in the zip
+# plugin). Per-directory list:
+# install/linux/deb/doublecmd/copyright in the source tarball.
+license="GPL-2.0-or-later AND LGPL-2.0-or-later AND LGPL-2.1-or-later AND MPL-1.1 AND MPL-2.0 AND BSD-2-Clause AND BSD-3-Clause AND X11 AND Zlib AND BSL-1.0 AND bzip2-1.0.6 AND MIT AND CC0-1.0 AND Public Domain AND custom:TDiff AND custom:UReSample"
+homepage="https://doublecmd.sourceforge.io/"
+distfiles="https://github.com/doublecmd/doublecmd/releases/download/v${version}/doublecmd-${version}-src.tar.gz"
+checksum=beb097cefbb7384af88163987139e44bd61017a04366af2c686df0efceca3d80
+# FPC emits non-PIE binaries.
+nopie=yes
+
+do_build() {
+	local _fpc_cfg=/etc/fpc.cfg
+	local _crt _crt_dir _cfg_backup _build_rc
+
+	# Void's FPC 3.2.0 config still points at GCC 9.3.0. Add the active GCC
+	# startup-object directory while building, then restore the chroot config.
+	_crt=$(gcc -print-file-name=crtbeginS.o)
+	if [ ! -f "${_crt}" ] || [ ! -f "${_crt%/*}/crtendS.o" ]; then
+		echo "GCC startup objects not found (crtbeginS.o: ${_crt})" >&2
+		return 1
+	fi
+	_crt_dir=${_crt%/*}
+	_cfg_backup=$(mktemp "${PWD}/.fpc.cfg.XXXXXX")
+	cp "${_fpc_cfg}" "${_cfg_backup}"
+	printf '\n-Fl%s\n' "${_crt_dir}" >> "${_fpc_cfg}"
+
+	# Void's lazarus package installs no config, so lazbuild cannot find its
+	# own data directory; the patch lets us pass it explicitly.
+	export lazbuild="/usr/bin/lazbuild --lazarusdir=/usr/lib/lazarus"
+	if ./build.sh release qt5; then
+		_build_rc=0
+	else
+		_build_rc=$?
+	fi
+	cp "${_cfg_backup}" "${_fpc_cfg}"
+	rm -f "${_cfg_backup}"
+	return "${_build_rc}"
+}
+
+do_install() {
+	local _dc=usr/lib/doublecmd
+
+	# Main binary and its data files live together; the binary locates
+	# plugins and language files relative to its own path.
+	vinstall doublecmd 755 ${_dc}
+	vinstall doublecmd.help 644 ${_dc}
+	vinstall doublecmd.zdli 644 ${_dc}
+	vinstall pinyin.tbl 644 ${_dc}
+	vcopy default ${_dc}
+
+	# Plugins (WCX/WDX/WFX/WLX/DSX) are loaded from the install dir. Only the
+	# built plugin files and their language data are installed; the source
+	# trees stay out of the package.
+	for _p in base64 cpio deb rpm unrar zip sevenzip; do
+		vmkdir ${_dc}/plugins/wcx/${_p}
+		vcopy "plugins/wcx/${_p}/*.wcx" ${_dc}/plugins/wcx/${_p}
+		if [ -d plugins/wcx/${_p}/language ]; then
+			vcopy plugins/wcx/${_p}/language ${_dc}/plugins/wcx/${_p}
+		fi
+	done
+	for _p in rpm_wdx deb_wdx audioinfo; do
+		vmkdir ${_dc}/plugins/wdx/${_p}
+		vcopy "plugins/wdx/${_p}/*.wdx" ${_dc}/plugins/wdx/${_p}
+	done
+	vcopy "plugins/wdx/audioinfo/*.lng" ${_dc}/plugins/wdx/audioinfo
+	vmkdir ${_dc}/plugins/wdx/scripts
+	vcopy "plugins/wdx/scripts/*" ${_dc}/plugins/wdx/scripts
+	for _p in ftp samba; do
+		vmkdir ${_dc}/plugins/wfx/${_p}
+		vcopy "plugins/wfx/${_p}/*.wfx" ${_dc}/plugins/wfx/${_p}
+	done
+	vcopy plugins/wfx/ftp/language ${_dc}/plugins/wfx/ftp
+	vinstall plugins/wfx/ftp/src/ftp.ico 644 ${_dc}/plugins/wfx/ftp
+	vmkdir ${_dc}/plugins/wlx/wlxmplayer
+	vcopy "plugins/wlx/wlxmplayer/*.wlx" ${_dc}/plugins/wlx/wlxmplayer
+	vmkdir ${_dc}/plugins/dsx/dsxlocate
+	vcopy "plugins/dsx/DSXLocate/*.dsx" ${_dc}/plugins/dsx/dsxlocate
+
+	# Architecture-independent data, linked back into the install dir so the
+	# layout matches upstream's own Linux installer.
+	vmkdir usr/share/doublecmd
+	vcopy language usr/share/doublecmd
+	vcopy pixmaps usr/share/doublecmd
+	vcopy highlighters usr/share/doublecmd
+	vmkdir usr/share/doublecmd/doc
+	for _doc in doc/*.txt; do
+		vinstall "${_doc}" 644 usr/share/doublecmd/doc
+	done
+	vmkdir ${_dc}/scripts
+	for _py in scripts/*.py; do
+		vinstall "${_py}" 644 ${_dc}/scripts
+	done
+
+	for _d in doc language pixmaps highlighters; do
+		ln -sf "../../share/doublecmd/${_d}" "${DESTDIR}/${_dc}/${_d}"
+	done
+
+	# Desktop integration
+	vman install/linux/doublecmd.1
+	vinstall install/linux/doublecmd.desktop 644 usr/share/applications
+	vinstall doublecmd.png 644 usr/share/pixmaps
+	vinstall pixmaps/mainicon/alt/dcfinal.svg 644 \
+		usr/share/icons/hicolor/scalable/apps doublecmd.svg
+	vinstall install/linux/org.doublecmd.root.policy 644 \
+		usr/share/polkit-1/actions
+
+	vmkdir usr/bin
+	ln -sf "../lib/doublecmd/doublecmd" "${DESTDIR}/usr/bin/doublecmd"
+
+	# Notices that must accompany binaries: upstream's per-component copyright
+	# file (contains the X11, Zlib, BSD and bzip2 texts), the Boost text and the
+	# MIT text of inflate64 (zip plugin; missing from upstream's copyright file).
+	vlicense install/linux/deb/doublecmd/copyright COPYRIGHT.thirdparty
+	vlicense components/Image32/LICENSE.txt LICENSE.Image32
+	vlicense plugins/wcx/zip/src/inflate64/LICENSE.txt LICENSE.inflate64
+	vlicense ${FILESDIR}/licenses/CC0-1.0.txt LICENSE.CC0-1.0
+	vinstall ${FILESDIR}/licenses/SOURCE-AVAILABILITY.txt 644 usr/share/doc/doublecmd
+}

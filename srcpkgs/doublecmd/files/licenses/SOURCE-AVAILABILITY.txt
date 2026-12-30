@@ -1,0 +1,15 @@
+UReSample source availability
+=============================
+
+This Double Commander package includes src/uresample.pas (UReSample).
+Its license requires informing end users that the source is available at no
+extra charge. The complete Double Commander 1.2.13 source archive is available
+at:
+
+https://github.com/doublecmd/doublecmd/releases/download/v1.2.13/doublecmd-1.2.13-src.tar.gz
+
+SHA-256:
+beb097cefbb7384af88163987139e44bd61017a04366af2c686df0efceca3d80
+
+The Void packaging template and any packaging patches are available at:
+https://github.com/Khame/void-packages/tree/main/srcpkgs/doublecmd
