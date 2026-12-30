@@ -14,7 +14,7 @@ makedepends="qt5pas-devel qt5-tools-devel qt5-svg-devel openssl-devel"
 # Wayland session without XWayland cannot start the program at all.
 depends="qt5pas qt5-wayland hicolor-icon-theme 7zip"
 short_desc="Twin-panel (commander-style) file manager"
-maintainer="Your Name <you@example.org>"
+maintainer="rockedge <tech@rockedge.org>"
 # GPL-2.0-or-later is the program itself. The binaries also contain bundled
 # components: LGPL (KASToolBar, chsdet, plugins), MPL-1.1 (SynUni, zip
 # plugin, JCL), MPL-2.0 (GifView), BSL-1.0 (Image32), X11 and Zlib (kascrypt),
